@@ -166,6 +166,93 @@
     font-family: var(--font-mono);
 }
 
+.txn-copy-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-width: 0;
+}
+
+.txn-copy-row .textCopy {
+    flex: 1;
+    min-width: 0;
+    user-select: all;
+}
+
+.copy-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    background: var(--muted, #f1f5f9);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    color: var(--text-secondary, #475569);
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+}
+
+.copy-btn:hover {
+    background: var(--muted-hover, #e2e8f0);
+    color: var(--text-primary, #0f172a);
+}
+
+.copy-btn:active {
+    transform: scale(0.92);
+}
+
+.copy-btn svg {
+    position: absolute;
+    width: 15px;
+    height: 15px;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    fill: none;
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.2s ease;
+}
+
+.copy-btn svg.icon-copy {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.copy-btn svg.icon-check {
+    opacity: 0;
+    transform: scale(0.4);
+    stroke: #10b981;
+}
+
+.copy-btn.copied {
+    background: #ecfdf5;
+}
+
+.copy-btn.copied svg.icon-copy {
+    opacity: 0;
+    transform: scale(0.4);
+}
+
+.copy-btn.copied svg.icon-check {
+    opacity: 1;
+    transform: scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .copy-btn,
+    .copy-btn svg {
+        transition: opacity 0.15s ease, background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .copy-btn:active {
+        transform: none;
+    }
+}
+
 .txn-fin-box {
     background-color: var(--muted);
     border: 1px solid var(--glass-border);

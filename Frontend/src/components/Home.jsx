@@ -1,10 +1,73 @@
 import React from 'react'
-import { useEffect, useContext, useState } from 'react'
+import { useEffect, useContext, useState, useRef } from 'react'
 import { useNavigate, useLocation } from 'react-router-dom';
 import { ContainerContext } from '../Context/context'
 import { MdModeEdit } from "react-icons/md";
 import { FaTrashAlt } from "react-icons/fa";
 import { Notification } from './Notification';
+
+
+const CopyButton = ({ text }) => {
+    const [copied, setCopied] = useState(false);
+    const timeoutRef = useRef(null);
+
+    useEffect(() => {
+        return () => {
+            if (timeoutRef.current) {
+                clearTimeout(timeoutRef.current);
+            }
+        };
+    }, []);
+
+    const handleCopy = async () => {
+        try {
+            if (navigator.clipboard && window.isSecureContext) {
+                await navigator.clipboard.writeText(text);
+            } else {
+                const textarea = document.createElement('textarea');
+                textarea.value = text;
+                textarea.setAttribute('readonly', '');
+                textarea.style.position = 'fixed';
+                textarea.style.opacity = '0';
+                document.body.appendChild(textarea);
+                textarea.select();
+                const ok = document.execCommand('copy');
+                document.body.removeChild(textarea);
+                if (!ok) {
+                    throw new Error('Fallback copy command failed');
+                }
+            }
+
+            setCopied(true);
+            if (timeoutRef.current) {
+                clearTimeout(timeoutRef.current);
+            }
+            timeoutRef.current = setTimeout(() => {
+                setCopied(false);
+            }, 2000);
+        } catch (err) {
+            console.error('Failed to copy Application ID:', err);
+        }
+    };
+
+    return (
+        <button
+            type="button"
+            className={`copy-btn${copied ? ' copied' : ''}`}
+            onClick={handleCopy}
+            aria-label={copied ? 'Copied to clipboard' : 'Copy application ID'}
+            title={copied ? 'Copied' : 'Copy'}
+        >
+            <svg className="icon-copy" viewBox="0 0 24 24" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <svg className="icon-check" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+        </button>
+    );
+};
 
 
 export const Home = () => {
@@ -235,7 +298,10 @@ export const Home = () => {
                                             </svg>
                                             Application ID
                                         </div>
-                                        <div className="txn-info-value mono textCopy" style={{ cursor: "copy" }} onClick={() => navigator.clipboard.writeText(row.Application_ID)}>{row.Application_ID}</div>
+                                        <div className="txn-copy-row">
+                                            <div className="txn-info-value mono textCopy" title={row.Application_ID}>{row.Application_ID}</div>
+                                            {row.Application_ID && <CopyButton text={String(row.Application_ID)} />}
+                                        </div>
                                     </div>
                                 </div>
 
