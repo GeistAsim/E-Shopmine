@@ -438,6 +438,10 @@
 }
 
 @media (max-width: 640px) {
+    .container {
+        padding-top: 12rem;
+    }
+    
     .home-container {
         padding-top: 5.5rem;
     }
