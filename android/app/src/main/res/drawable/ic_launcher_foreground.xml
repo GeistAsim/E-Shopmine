@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Clean geometric ledger + shopping tag monogram centered inside 66dp adaptive safe zone -->
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M37,33C34.8,33 33,34.8 33,37V71C33,73.2 34.8,75 37,75H71C73.2,75 75,73.2 75,71V45L63,33H37ZM39,39H60V48H69V69H39V39Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M45,51H63V55H45V51ZM45,59H57V63H45V59Z" />
+</vector>
