@@ -265,6 +265,10 @@
 
 /* Responsiveness */
 @media (max-width: 640px) {
+    .form-page-wrapper {
+        padding-top: 4rem;
+    }
+
     .form-grid {
         grid-template-columns: 1fr;
     }
